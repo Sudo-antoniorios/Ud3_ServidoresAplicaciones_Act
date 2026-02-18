@@ -1,0 +1,32 @@
+version: '3.8'
+
+services:
+
+  node:
+    build: ./docker/node
+    container_name: node_service
+    ports:
+      - "3000:3000"
+
+  python:
+    build: ./docker/python
+    container_name: python_service
+    ports:
+      - "8000:8000"
+
+  php:
+    build: ./docker/php
+    container_name: php_service
+
+  nginx:
+    image: nginx:alpine
+    container_name: nginx_service
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./nginx.conf:/etc/nginx/conf.d/default.conf
+    depends_on:
+      - node
+      - python
+      - php
